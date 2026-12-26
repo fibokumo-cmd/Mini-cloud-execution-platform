@@ -3,7 +3,7 @@ from collections.abc import Generator
 from fastapi import Depends, FastAPI, HTTPException, status
 from sqlalchemy.orm import Session
 
-from app.database import Base, build_database
+from app.database import Base, build_database, ensure_task_columns
 from app.models import Task
 from app.schemas import TaskCreate, TaskRead
 
@@ -11,11 +11,12 @@ from app.schemas import TaskCreate, TaskRead
 def create_app(database_url: str | None = None) -> FastAPI:
     engine, session_factory = build_database(database_url)
     Base.metadata.create_all(bind=engine)
+    ensure_task_columns(engine)
 
     app = FastAPI(
         title="Mini Cloud Execution Platform",
         description="A small, durable API for submitting controlled execution tasks.",
-        version="0.1.0",
+        version="0.2.0",
     )
     app.state.engine = engine
     app.state.session_factory = session_factory
