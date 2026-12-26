@@ -1,7 +1,7 @@
 from datetime import datetime
-from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
+from typing import Literal
 
 
 class TaskCreate(BaseModel):
@@ -16,4 +16,9 @@ class TaskRead(BaseModel):
     task_type: str
     payload: dict
     status: str
+    result: dict | None = None
+    error: str | None = None
+    attempts: int
     created_at: datetime
+    started_at: datetime | None = None
+    completed_at: datetime | None = None
